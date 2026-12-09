@@ -1,0 +1,20 @@
+{% extends "base.html" %} {% block title %}Happy Pups Gallery | HappyPaws{%
+endblock %} {% block content %}
+<h1 class="section-title">Meet Our Regulars</h1>
+<p class="section-subtitle">
+  A peek at the tail-wagging fun happening every day at HappyPaws.
+</p>
+
+<div class="grid">
+  {% for dog in photos %}
+  <div class="card">
+    <img src="{{ dog.image }}" alt="{{ dog.name }}" />
+    <div class="card-body">
+      <span class="badge">{{ dog.breed }}</span>
+      <h3>{{ dog.name }}</h3>
+      <p>{{ dog.caption }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

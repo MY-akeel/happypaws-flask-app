@@ -1,0 +1,21 @@
+{% extends "base.html" %} {% block title %}Services & Pricing | HappyPaws{%
+endblock %} {% block content %}
+<h1 class="section-title">Our Dog Care Services</h1>
+<p class="section-subtitle">
+  Transparent pricing with daily photo updates sent straight to your phone.
+</p>
+
+<div class="grid">
+  {% for item in services %}
+  <div class="card">
+    <img src="{{ item.image }}" alt="{{ item.title }}" />
+    <div class="card-body">
+      <span class="badge">{{ item.price }} • {{ item.duration }}</span>
+      <h3>{{ item.title }}</h3>
+      <p style="margin-bottom: 1rem">{{ item.description }}</p>
+      <a href="{{ url_for('book') }}" class="btn">Book This Service</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

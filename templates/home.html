@@ -1,0 +1,35 @@
+{% extends "base.html" %} {% block title %}Home | HappyPaws Dog Care{% endblock
+%} {% block content %}
+<section class="hero">
+  <div>
+    <h1>Loving Care & Playtime for Your Best Friend</h1>
+    <p>
+      From daily park walks and full-service grooming to cozy overnight suites,
+      our certified dog lovers treat your pup like family.
+    </p>
+    <a href="{{ url_for('book') }}" class="btn">Schedule a Visit</a>
+  </div>
+  <img
+    src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=80"
+    alt="Happy Golden Retriever"
+  />
+</section>
+
+<h2 class="section-title">Popular Care Packages</h2>
+<p class="section-subtitle">
+  Tailored care for puppies, energetic adults, and senior dogs.
+</p>
+
+<div class="grid">
+  {% for item in featured_services %}
+  <div class="card">
+    <img src="{{ item.image }}" alt="{{ item.title }}" />
+    <div class="card-body">
+      <span class="badge">{{ item.price }}</span>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.description }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

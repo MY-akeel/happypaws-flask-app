@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block title %}Book a Visit | HappyPaws{% endblock
+%} {% block content %}
+<div class="form-box">
+  <h1 class="section-title">Book a Care Session</h1>
+  <p class="section-subtitle">
+    Reserve a spot for walking, daycare, grooming, or boarding.
+  </p>
+
+  {% if confirmation %}
+  <div class="alert-success">
+    <strong>Booking Confirmed! 🐶</strong><br />
+    Thank you, {{ confirmation.owner_name }}! We have reserved
+    <strong>{{ confirmation.service }}</strong> for
+    <strong>{{ confirmation.dog_name }}</strong> on
+    <strong>{{ confirmation.date }}</strong>.
+  </div>
+  {% endif %}
+
+  <form method="POST">
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" name="owner_name" placeholder="e.g. Akeel" required />
+    </div>
+    <div class="form-group">
+      <label>Dog's Name</label>
+      <input type="text" name="dog_name" placeholder="e.g. Bruno" required />
+    </div>
+    <div class="form-group">
+      <label>Select Service</label>
+      <select name="service">
+        {% for item in services %}
+        <option value="{{ item.title }}">
+          {{ item.title }} ({{ item.price }})
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Preferred Date</label>
+      <input type="date" name="date" required />
+    </div>
+    <div class="form-group">
+      <label>Special Notes (Allergies, feeding schedule, etc.)</label>
+      <textarea
+        name="notes"
+        rows="3"
+        placeholder="Optional details..."
+      ></textarea>
+    </div>
+    <button type="submit" class="btn">Confirm Booking</button>
+  </form>
+</div>
+{% endblock %}

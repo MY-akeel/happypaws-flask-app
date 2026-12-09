@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}HappyPaws Dog Care{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <nav>
+      <a href="{{ url_for('home') }}" class="logo">🐾 HappyPaws</a>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('services') }}">Services</a>
+        <a href="{{ url_for('gallery') }}">Happy Pups</a>
+        <a href="{{ url_for('book') }}" class="nav-btn">Book Now</a>
+      </div>
+    </nav>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer>
+      <p>© 2026 HappyPaws Dog Care Center • Open Daily 7:00 AM – 8:00 PM</p>
+    </footer>
+  </body>
+</html>
